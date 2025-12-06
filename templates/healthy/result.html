@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Healthy Brain</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e6f7ff;
+            color: #0275d8;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        p.confidence {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .images {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .images div {
+            text-align: center;
+            flex: 1 1 300px;
+        }
+
+        .images img {
+            width: 100%;
+            max-width: 400px; /* larger images */
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .images img:hover {
+            transform: scale(1.05);
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 35px;
+            background: #0275d8;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #025aa5;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2em; }
+            .images img { max-width: 300px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8em; }
+            .images img { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Good News! No Tumor Detected</h1>
+    <p class="confidence">Confidence: {{ confidence*100|round(2) }}%</p>
+
+    <div class="images">
+        <div>
+            <p>Original Image</p>
+            <img src="{{ url_for('uploaded_file', filename=image_filenames['original']) }}">
+        </div>
+        <div>
+            <p>Viridis Visualization</p>
+            <img src="{{ url_for('mask_file', filename=image_filenames['viridis_full']) }}">
+        </div>
+    </div>
+
+    <a href="/" class="btn">Upload Another Image</a>
+</body>
+</html>
